@@ -1,4 +1,4 @@
-# LineageOS Root Guard — V5 (expérimental)
+# LineageOS Root Guard — V5 (pré-release)
 
 **Root LineageOS protégé pour NVIDIA Shield TV Pro 2019 et Freebox Pop Broadcom/Realtek — garde de boot et survie OTA Magisk/Lygisk.**
 
@@ -6,20 +6,16 @@
 
 Préparé avec l'aide d'une IA et testé par moi-même.
 
-> **État : expérimental, non prouvé sur matériel.** Testé uniquement en
-> simulation (29 tests, faux `magiskboot`, fichiers à la place des
-> partitions). Ne pas publier comme fiable, ne pas installer sans boot
-> stock de secours et procédure fastboot maîtrisée.
-
-
-> **⚠️ Projet expérimental, susceptible de changer du jour au lendemain.**
-> Ce projet dépend de projets amont (Magisk, Lygisk, LineageOS) qui
-> évoluent vite : une découverte, un correctif ou un nouveau bug chez eux
-> peut rendre une version de ce dépôt obsolète ou dangereuse du jour au
-> lendemain. **Avant toute OTA ou tout flash, vérifier les dernières
-> releases et issues des projets amont ci-dessous.** Suivi de ce dépôt :
-> contrôle hebdomadaire chaque dimanche (après les compilations et
-> retours du samedi), avant de décider quoi que ce soit le lundi.
+> **Chez moi, ça a fonctionné et ça fonctionne toujours.** C'est une
+> pré-release : testez avec précautions, gardez un boot de secours, et
+> merci de me dire ce qui va / ne va pas si vous testez chez vous
+> (issues bienvenues).
+>
+> Le projet est susceptible d'évoluer selon Magisk, Lygisk et
+> LineageOS, qui bougent vite : avant une OTA ou un flash, un coup
+> d'œil aux dernières releases et issues amont ci-dessous est une bonne
+> habitude. Suivi hebdomadaire chaque dimanche. Tests de cette version :
+> 29 tests en simulation.
 
 ## Quel fichier prendre ?
 
@@ -94,7 +90,7 @@ adb shell "su -c 'mkdir -p /data/adb/boot_guard && cp /data/local/tmp/99_shield_
 
 N'installer le `.rc` qu'après avoir prouvé manuellement `--check` puis
 `--repair`, et vérifié que SELinux laisse init exécuter le script depuis
-`/data/adb` (point non prouvé). Sinon, lancer `--repair` manuellement
+`/data/adb` (à confirmer selon les retours). Sinon, lancer `--repair` manuellement
 après chaque mise à jour Magisk/Lygisk.
 
 Survie OTA Magisk officiel (Shield ou Freebox, jamais sous Lygisk) :
