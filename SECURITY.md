@@ -1,5 +1,16 @@
 # Sécurité — V5 expérimentale
 
+
+## Projet expérimental, évolution rapide
+
+Ce projet dépend de Magisk, Lygisk et LineageOS (`foster`/`mdarcy`,
+`nicepool`, `nicepool_rtk`). Il peut changer du jour au lendemain selon
+les découvertes, correctifs ou nouveaux bugs des projets amont. Avant
+toute OTA ou tout flash : vérifier les dernières releases et issues
+amont (notamment Magisk #8297 et #10292), et l'état de ce dépôt.
+Suivi : contrôle hebdomadaire chaque dimanche. Une version qui
+fonctionnait la semaine précédente n'est pas garantie sûre la suivante.
+
 ## Modèle de risque
 
 Ces scripts écrivent dans la partition de boot (`LNX` Shield, `boot`
