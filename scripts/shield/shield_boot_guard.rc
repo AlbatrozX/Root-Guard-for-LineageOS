@@ -1,0 +1,9 @@
+# Shield TV Pro 2019 (foster/mdarcy) - single launcher for boot guard V5.
+# Install as /system/etc/init/shield_boot_guard.rc (0644, root:root,
+# restorecon after install). Script itself lives OUTSIDE service.d to
+# avoid double execution: /data/adb/boot_guard/99_shield_boot_guard.sh
+# exec_background only: never block init. No post-fs-data, no powerctl hook.
+# SELinux: init executing a script from /data/adb may be denied depending
+# on policy/labels; this MUST be validated on hardware (see README).
+on property:sys.boot_completed=1
+    exec_background - root root -- /system/bin/sh /data/adb/boot_guard/99_shield_boot_guard.sh --repair

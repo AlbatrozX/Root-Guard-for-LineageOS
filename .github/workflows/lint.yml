@@ -1,0 +1,18 @@
+name: Lint
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and simulation tests
+        run: |
+          sh -n scripts/shield/99_shield_boot_guard.sh
+          sh -n scripts/common/99-magisk.sh
+          sh -n scripts/common/stage_magisk_ota.sh
+          sh tests/run_tests.sh
+      - name: ShellCheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: './scripts'
+          severity: warning

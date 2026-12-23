@@ -1,0 +1,54 @@
+# Android TV Lineage Root Guard — V5 (experimental)
+
+[Version française](README.md)
+
+Prepared with AI assistance and tested by me.
+
+> **Status: experimental, not hardware-proven.** Simulation-tested only
+> (29 tests, fake `magiskboot`, regular files as partitions). Do not
+> publish as reliable; do not install without a stock boot backup and a
+> known fastboot rollback path.
+
+## What it does
+
+Two separate roles, 4 files:
+
+| File | Role | Devices |
+|---|---|---|
+| `scripts/shield/99_shield_boot_guard.sh` | `--check` (read-only) and one-shot `--repair` of the `skip_initramfs` → `want_initramfs` literal in the Shield boot `init` | Shield `foster`/`mdarcy` only |
+| `scripts/shield/shield_boot_guard.rc` | Single `exec_background` launcher at `boot_completed` | Shield only |
+| `scripts/common/99-magisk.sh` | `addon.d` OTA survival for **official Magisk** (FBE-safe staging) | Shield + Freebox Pop |
+| `scripts/common/stage_magisk_ota.sh` | Atomically prepares `/system/addon.d/magisk_stage/` + `device.conf` + SHA-256 manifest | Shield + Freebox Pop |
+
+**Anti-duplicate rule:** under Lygisk, never install
+`scripts/common/99-magisk.sh` or run the stage — Lygisk already provides
+OTA survival. The stage detects Lygisk by content/payload and refuses.
+
+## V5 fixes over V4/V4.1
+
+No restore on mere SHA difference; no 2-second daemon or polling; single
+non-blocking launcher; no `post-fs-data`/`powerctl` hooks; truly
+read-only `--check`; strict device identification with fail-closed
+refusals (unknown device, A/B, `init_boot`, `boot`≠`LNX`); verified
+backup, hexpatch of the current `init` only, reopen-and-verify produced
+image, size ≤ partition, post-write re-read SHA-256 comparison;
+`PREINITDEVICE` preserved alone in `pre-backup`; `# ADDOND_VERSION=2`;
+flags captured via official `get_flags` into `device.conf` with OTA
+refused until validated; atomic staging with manifest and rollback;
+recoverable lock; explicit error codes.
+
+## Tests
+
+```sh
+sh tests/run_tests.sh
+```
+
+Simulation only. ShellCheck was unavailable in the preparation
+environment; add it in CI. See `SECURITY.md` for the hardware test and
+rollback procedure still required per device.
+
+## Credits
+
+LineageOS and `foster`/`nicepool` maintainers; Magisk (`topjohnwu`,
+`osm0sis`); Lygisk (`programminghoch10`, `Linux4`); Magisk issue #8297
+contributors. Licence: to be decided after a provenance audit.
