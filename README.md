@@ -1,4 +1,4 @@
-# Android TV Lineage Root Guard — V5 (expérimental)
+# Shield & Freebox LineageOS Root Guard — V5 (expérimental)
 
 [English version](README.en.md)
 
@@ -8,6 +8,16 @@ Préparé avec l'aide d'une IA et testé par moi-même.
 > simulation (29 tests, faux `magiskboot`, fichiers à la place des
 > partitions). Ne pas publier comme fiable, ne pas installer sans boot
 > stock de secours et procédure fastboot maîtrisée.
+
+
+> **⚠️ Projet expérimental, susceptible de changer du jour au lendemain.**
+> Ce projet dépend de projets amont (Magisk, Lygisk, LineageOS) qui
+> évoluent vite : une découverte, un correctif ou un nouveau bug chez eux
+> peut rendre une version de ce dépôt obsolète ou dangereuse du jour au
+> lendemain. **Avant toute OTA ou tout flash, vérifier les dernières
+> releases et issues des projets amont ci-dessous.** Suivi de ce dépôt :
+> contrôle hebdomadaire chaque dimanche (après les compilations et
+> retours du samedi), avant de décider quoi que ce soit le lundi.
 
 ## Quel fichier prendre ?
 
@@ -111,10 +121,27 @@ disponible dans l'environnement de préparation : à ajouter en CI.
 
 Voir `SECURITY.md` (procédure de test et rollback par appareil).
 
-## Crédits
+## Crédits et projets amont
 
-LineageOS et mainteneurs `foster`/`nicepool` ; Magisk (`topjohnwu`,
-`osm0sis`) pour `magiskboot`/`boot_patch.sh`/`addon.d` ; Lygisk
-(`programminghoch10`, `Linux4`) pour le modèle de survie OTA FBE-safe ;
-contributeurs de l'issue Magisk #8297. Licence : à décider après audit
-de provenance (ne pas supposer MIT si du code amont est repris).
+Ce projet n'existe que grâce aux projets suivants — les suivre et les
+créditer, c'est aussi savoir quand ce dépôt doit changer :
+
+- **Magisk** (officiel) : https://github.com/topjohnwu/Magisk
+  - Issue #8297 (`skip_initramfs` sur Tegra/`cboot`, Shield) :
+    https://github.com/topjohnwu/Magisk/issues/8297
+  - Issue #10292 (panic mode chargeur, appareils `skip_initramfs`) :
+    https://github.com/topjohnwu/Magisk/issues/10292
+- **Lygisk** : https://github.com/programminghoch10/Lygisk
+- **LineageOS** : https://lineageos.org
+  - NVIDIA Shield TV Pro 2019 — nom de code `mdarcy`, builds `foster` :
+    https://wiki.lineageos.org/devices/foster/
+  - Freebox Pop Broadcom — nom de code `nicepool` :
+    https://wiki.lineageos.org/devices/nicepool/
+  - Freebox Pop Realtek — nom de code `nicepool_rtk` :
+    https://wiki.lineageos.org/devices/nicepool_rtk/
+
+Noms de code exacts utilisés dans ce dépôt : `foster`, `mdarcy`,
+`nicepool`, `nicepool_rtk`. Ne jamais mélanger les deux variantes
+Freebox Pop.
+
+Licence : à décider après audit de provenance (ne pas supposer MIT si du code amont est repris).
