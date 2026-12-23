@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albatrozx.github.io/Root-Guard-for-LineageOS/sitemap.xml
