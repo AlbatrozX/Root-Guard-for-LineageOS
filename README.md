@@ -123,7 +123,7 @@ disponible dans l'environnement de préparation : à ajouter en CI.
 
 ## Reste à tester sur matériel
 
-Voir `SECURITY.md` (procédure de test et rollback par appareil).
+Voir `SECURITY.md` (procédure de test et rollback par appareil) · [Contribuer](CONTRIBUTING.md).
 
 ## Crédits et projets amont
 
