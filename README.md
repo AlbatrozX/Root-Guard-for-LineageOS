@@ -1,4 +1,6 @@
-# Shield & Freebox LineageOS Root Guard — V5 (expérimental)
+# Lineage RootGuard — V5 (expérimental)
+
+**Root LineageOS protégé pour NVIDIA Shield TV Pro 2019 et Freebox Pop Broadcom/Realtek — garde de boot et survie OTA Magisk/Lygisk.**
 
 [English version](README.en.md)
 
