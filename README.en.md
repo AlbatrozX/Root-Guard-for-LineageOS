@@ -1,4 +1,4 @@
-# LineageOS Root Guard — V5 (experimental)
+# LineageOS Root Guard — V5 (pre-release)
 
 **Protected LineageOS root for NVIDIA Shield TV Pro 2019 and Freebox Pop Broadcom/Realtek — boot guard and Magisk/Lygisk OTA survival.**
 
@@ -6,20 +6,14 @@
 
 Prepared with AI assistance and tested by me.
 
-> **Status: experimental, not hardware-proven.** Simulation-tested only
-> (29 tests, fake `magiskboot`, regular files as partitions). Do not
-> publish as reliable; do not install without a stock boot backup and a
-> known fastboot rollback path.
-
-
-> **⚠️ Experimental project, may change overnight.**
-> This project depends on upstream projects (Magisk, Lygisk, LineageOS)
-> that evolve quickly: a discovery, a fix or a new bug upstream can make
-> a version of this repository obsolete or unsafe overnight. **Before any
-> OTA or flash, check the latest upstream releases and issues listed
-> below.** This repository is reviewed weekly, every Sunday (after
-> Saturday builds and community feedback), before deciding anything on
-> Monday.
+> **At home, it worked and it still works.** This is a pre-release:
+> test with care, keep a rescue boot image, and thanks for telling me
+> what works / doesn't work if you test it at home (issues welcome).
+>
+> The project may evolve with Magisk, Lygisk and LineageOS, which move
+> fast: before an OTA or a flash, checking the latest upstream releases
+> and issues below is a good habit. Reviewed weekly, every Sunday.
+> This version: 29 simulation tests.
 
 ## Which file should I use?
 
