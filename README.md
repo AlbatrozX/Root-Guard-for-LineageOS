@@ -9,6 +9,18 @@ Préparé avec l'aide d'une IA et testé par moi-même.
 > partitions). Ne pas publier comme fiable, ne pas installer sans boot
 > stock de secours et procédure fastboot maîtrisée.
 
+## Quel fichier prendre ?
+
+Un seul dépôt, parce que la paire de survie OTA Magisk officiel est commune à la Shield et aux deux Freebox : la séparer en deux dépôts la dupliquerait et les copies divergeraient. En revanche, chaque appareil a son entrée séparée ci-dessous et sa page dédiée.
+
+| Ton cas | Fichiers à prendre | Page dédiée |
+|---|---|---|
+| Shield `foster`/`mdarcy` + **Lygisk** | [`99_shield_boot_guard.sh`](scripts/shield/99_shield_boot_guard.sh) + [`shield_boot_guard.rc`](scripts/shield/shield_boot_guard.rc) — **rien** de `scripts/common/` (Lygisk assure déjà la survie OTA) | [docs/shield-foster.md](docs/shield-foster.md) |
+| Shield `foster`/`mdarcy` + **Magisk officiel** | [`99_shield_boot_guard.sh`](scripts/shield/99_shield_boot_guard.sh) + [`shield_boot_guard.rc`](scripts/shield/shield_boot_guard.rc) + [`99-magisk.sh`](scripts/common/99-magisk.sh) + [`stage_magisk_ota.sh`](scripts/common/stage_magisk_ota.sh) | [docs/shield-foster.md](docs/shield-foster.md) |
+| Freebox Pop Broadcom `nicepool` + **Magisk officiel** | [`99-magisk.sh`](scripts/common/99-magisk.sh) + [`stage_magisk_ota.sh`](scripts/common/stage_magisk_ota.sh) — **rien** de `scripts/shield/` | [docs/freebox-nicepool.md](docs/freebox-nicepool.md) |
+| Freebox Pop Realtek `nicepool_rtk` + **Magisk officiel** | [`99-magisk.sh`](scripts/common/99-magisk.sh) + [`stage_magisk_ota.sh`](scripts/common/stage_magisk_ota.sh) — **rien** de `scripts/shield/` | [docs/freebox-nicepool-rtk.md](docs/freebox-nicepool-rtk.md) |
+| Freebox Pop (Broadcom ou Realtek) + **Lygisk** | **Rien par défaut** : Lygisk assure déjà la survie OTA ; n'ajouter un fichier de ce dépôt que pour un besoin particulier prouvé | [Broadcom](docs/freebox-nicepool.md) · [Realtek](docs/freebox-nicepool-rtk.md) |
+
 ## Ce que ça fait
 
 Deux rôles séparés, 4 fichiers :
