@@ -7,6 +7,8 @@ GUARD="$ROOT/scripts/shield/99_shield_boot_guard.sh"
 STAGE="$ROOT/scripts/common/stage_magisk_ota.sh"
 ADDON="$ROOT/scripts/common/99-magisk.sh"
 TMP=$(mktemp -d)
+# Keep script temp dirs inside the sandbox (CI has no /data/local/tmp)
+TMPDIR="$TMP"; export TMPDIR
 trap 'rm -rf "$TMP"' EXIT INT TERM
 PASS=0; FAIL=0
 ok()   { PASS=$((PASS+1)); echo "ok - $1"; }

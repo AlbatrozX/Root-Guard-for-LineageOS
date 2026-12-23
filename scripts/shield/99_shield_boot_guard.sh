@@ -122,7 +122,18 @@ check_magiskinit() {
 
 do_check() {
     check_magiskinit
-    tmp="${TMPDIR:-/data/local/tmp}/boot_guard_check.$$"
+    # Temp base: $TMPDIR, else Android /data/local/tmp, else /tmp (CI/desktop).
+    # Without this fallback --check is uninspectable (rc 11) off-device.
+    tmp_base="${TMPDIR:-}"
+    [ -n "$tmp_base" ] && [ -d "$tmp_base" ] && [ -w "$tmp_base" ] || tmp_base=""
+    if [ -z "$tmp_base" ]; then
+        if [ -d /data/local/tmp ] && [ -w /data/local/tmp ]; then
+            tmp_base="/data/local/tmp"
+        else
+            tmp_base="/tmp"
+        fi
+    fi
+    tmp="$tmp_base/boot_guard_check.$$"
     rm -rf "$tmp"
     if inspect_boot "$tmp"; then
         log_msg "CHECK device=$DEVICE fingerprint=$FINGERPRINT boot_init=$INIT_STATE magiskinit=$MI_STATE lnx_size=$PART_SIZE"

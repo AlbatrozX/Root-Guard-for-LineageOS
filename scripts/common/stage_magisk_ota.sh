@@ -70,9 +70,11 @@ command -v magisk >/dev/null 2>&1 && MAGISK_VER=$(magisk -v 2>/dev/null)
 KEEPVERITY=""; KEEPFORCEENCRYPT=""; PATCHVBMETAFLAG=""; RECOVERYMODE=""; LEGACYSAR=""
 if [ -z "${BG_SKIP_GET_FLAGS:-}" ]; then
     ui_print() { echo "$1"; }
+    # Read by the sourced util_functions.sh / get_flags below
     BOOTMODE=true
     SYSTEM_ROOT=false
     [ -f /system/init ] || [ -L /system/init ] && SYSTEM_ROOT=true
+    export BOOTMODE SYSTEM_ROOT
     # shellcheck disable=SC1091
     if . "$MAGISK_DIR/util_functions.sh" 2>/dev/null && command -v get_flags >/dev/null 2>&1; then
         get_flags >/dev/null 2>&1

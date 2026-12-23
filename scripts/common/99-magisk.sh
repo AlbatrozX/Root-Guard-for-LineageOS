@@ -161,7 +161,7 @@ case "$PHASE" in
     rm -rf "$work"
     ;;
   backup)
-    list_files | while read -r FILE DUMMY; do
+    list_files | while read -r FILE _; do
       [ -n "$FILE" ] && [ -f "$S/$FILE" ] && backup_file "$S/$FILE"
     done
     ;;
