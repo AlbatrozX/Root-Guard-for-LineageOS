@@ -1,5 +1,7 @@
 # Root Guard for LineageOS — V5 (pré-release)
 
+🇫🇷 FR — Page vitrine : https://albatrozx.github.io/Root-Guard-for-LineageOS/
+
 **Root LineageOS protégé pour NVIDIA Shield TV Pro 2019 et Freebox Pop Broadcom/Realtek — garde de boot et survie OTA Magisk/Lygisk.**
 
 [English version](README.en.md)
