@@ -1,5 +1,7 @@
 # Root Guard for LineageOS — V5 (pre-release)
 
+
+[![MIT License](https://img.shields.io/github/license/AlbatrozX/Root-Guard-for-LineageOS)](LICENSE)
 🌐 EN — Project page: https://albatrozx.github.io/Root-Guard-for-LineageOS/
 
 **Protected LineageOS root for NVIDIA Shield TV Pro 2019 and Freebox Pop Broadcom/Realtek — boot guard and Magisk/Lygisk OTA survival.**
@@ -91,4 +93,6 @@ and crediting them is also how we know when this repository must change:
 Exact codenames used in this repository: `foster`, `mdarcy`,
 `nicepool`, `nicepool_rtk`. Never mix up the two Freebox Pop variants.
 
-Licence: to be decided after a provenance audit.
+## License
+
+© 2026 Lucas Soboul (AlbatrozX) — [MIT](LICENSE) license. You may use, share and modify this project, provided you keep the copyright and license notices: attribution to Lucas Soboul (AlbatrozX) is required, and nobody may claim they created this project.
