@@ -1,4 +1,4 @@
-# Android TV Lineage Root Guard — V5 (experimental)
+# Shield & Freebox LineageOS Root Guard — V5 (experimental)
 
 [Version française](README.md)
 
@@ -8,6 +8,16 @@ Prepared with AI assistance and tested by me.
 > (29 tests, fake `magiskboot`, regular files as partitions). Do not
 > publish as reliable; do not install without a stock boot backup and a
 > known fastboot rollback path.
+
+
+> **⚠️ Experimental project, may change overnight.**
+> This project depends on upstream projects (Magisk, Lygisk, LineageOS)
+> that evolve quickly: a discovery, a fix or a new bug upstream can make
+> a version of this repository obsolete or unsafe overnight. **Before any
+> OTA or flash, check the latest upstream releases and issues listed
+> below.** This repository is reviewed weekly, every Sunday (after
+> Saturday builds and community feedback), before deciding anything on
+> Monday.
 
 ## Which file should I use?
 
@@ -59,8 +69,26 @@ Simulation only. ShellCheck was unavailable in the preparation
 environment; add it in CI. See `SECURITY.md` for the hardware test and
 rollback procedure still required per device.
 
-## Credits
+## Credits and upstream projects
 
-LineageOS and `foster`/`nicepool` maintainers; Magisk (`topjohnwu`,
-`osm0sis`); Lygisk (`programminghoch10`, `Linux4`); Magisk issue #8297
-contributors. Licence: to be decided after a provenance audit.
+This project only exists thanks to the following projects — following
+and crediting them is also how we know when this repository must change:
+
+- **Magisk** (official): https://github.com/topjohnwu/Magisk
+  - Issue #8297 (`skip_initramfs` on Tegra/`cboot`, Shield):
+    https://github.com/topjohnwu/Magisk/issues/8297
+  - Issue #10292 (charger-mode panic, `skip_initramfs` devices):
+    https://github.com/topjohnwu/Magisk/issues/10292
+- **Lygisk**: https://github.com/programminghoch10/Lygisk
+- **LineageOS**: https://lineageos.org
+  - NVIDIA Shield TV Pro 2019 — codename `mdarcy`, `foster` builds:
+    https://wiki.lineageos.org/devices/foster/
+  - Freebox Pop Broadcom — codename `nicepool`:
+    https://wiki.lineageos.org/devices/nicepool/
+  - Freebox Pop Realtek — codename `nicepool_rtk`:
+    https://wiki.lineageos.org/devices/nicepool_rtk/
+
+Exact codenames used in this repository: `foster`, `mdarcy`,
+`nicepool`, `nicepool_rtk`. Never mix up the two Freebox Pop variants.
+
+Licence: to be decided after a provenance audit.
