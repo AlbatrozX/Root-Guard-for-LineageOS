@@ -1,7 +1,7 @@
-# Sécurité — V5 expérimentale
+# Sécurité — V5 (pré-release)
 
 
-## Projet expérimental, évolution rapide
+## Pré-release, évolution rapide
 
 Ce projet dépend de Magisk, Lygisk et LineageOS (`foster`/`mdarcy`,
 `nicepool`, `nicepool_rtk`). Il peut changer du jour au lendemain selon
