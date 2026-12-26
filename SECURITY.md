@@ -1,5 +1,4 @@
-# Sécurité — V5 (pré-release)
-
+# Français
 
 ## Pré-release, évolution rapide
 
@@ -66,3 +65,13 @@ aucune restauration automatique d'ancien boot après OTA.
 Aucun canal public pour l'instant (projet non publié). Ne jamais joindre
 `keybox.xml`, numéro de série, IP locale, token ou chemin personnel à un
 rapport.
+
+---
+
+# English
+
+## Security
+
+This is an intentional pre-release. Test on one device at a time, keep a verified rescue boot image, run `--check` before any `--repair`, and check the latest Magisk, Lygisk and LineageOS releases before an OTA or a flash. The scripts fail closed on unknown devices or incomplete staging, but hardware behaviour is not yet fully proven.
+
+Prepared with the help of an AI and tested by myself.
