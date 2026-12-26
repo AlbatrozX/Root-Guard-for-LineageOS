@@ -1,0 +1,15 @@
+name: Bug / Problème
+description: Signaler un problème / Report a problem
+labels: [bug]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Que s'est-il passé ? / What happened?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version Root Guard / appareil
