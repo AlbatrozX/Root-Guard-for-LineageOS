@@ -1,0 +1,10 @@
+name: Idée / Feature
+description: Proposer une amélioration / Suggest an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
