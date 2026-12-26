@@ -1,5 +1,12 @@
 name: Lint
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: root-guard-lint-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   lint:
     runs-on: ubuntu-latest
