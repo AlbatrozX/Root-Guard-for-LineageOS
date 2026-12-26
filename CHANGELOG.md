@@ -1,4 +1,4 @@
-# Changelog et sources — vérifié le 23 décembre 2026
+# Français
 
 ## V5 (23 déc. 2026, expérimental, simulation seulement)
 
@@ -74,3 +74,13 @@ Réécriture prudente après audit V4/V4.1 non publiable : voir README
 Chaque semaine : releases Magisk/Lygisk, issues 8297/10292, builds
 LineageOS foster/nicepool, fils XDA Shield/Amlogic, puis re-tester en
 simulation avant tout changement de script.
+
+---
+
+# English
+
+## Changelog
+
+Version 5.0.0-experimental.1 is an intentional pre-release with 29 simulation tests. It keeps the Shield and Freebox Pop variants separate, protects the boot image and supports Magisk or Lygisk OTA survival paths. Hardware validation remains required before any stable release.
+
+Prepared with the help of an AI and tested by myself.
